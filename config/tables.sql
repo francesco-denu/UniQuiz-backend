@@ -1,0 +1,68 @@
+-- USER table
+CREATE TABLE IF NOT EXISTS "user" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    surname VARCHAR(100) NOT NULL,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role INT
+);
+
+-- DEGREE table
+CREATE TABLE IF NOT EXISTS DEGREE (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT
+);
+
+-- COURSE table
+CREATE TABLE IF NOT EXISTS COURSE (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    degree_id INT REFERENCES DEGREE(id) ON DELETE SET NULL
+);
+
+-- LIST table
+CREATE TABLE IF NOT EXISTS LIST (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    user_id INT REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+-- QUESTION table
+CREATE TABLE IF NOT EXISTS QUESTION (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    a TEXT,
+    b TEXT,
+    c TEXT,
+    d TEXT,
+    answer CHAR(1), -- assuming 'A', 'B', 'C', 'D'
+    course_id INT REFERENCES COURSE(id) ON DELETE SET NULL,
+    user_id INT REFERENCES "user"(id) ON DELETE SET NULL -- user that adds the question
+);
+
+-- LIST_QUESTION table
+CREATE TABLE IF NOT EXISTS LIST_QUESTION (
+    list_id INT REFERENCES LIST(id) ON DELETE CASCADE,
+    question_id INT REFERENCES QUESTION(id) ON DELETE CASCADE,
+    PRIMARY KEY (list_id, question_id)
+);
+
+-- ANSWERS table
+CREATE TABLE IF NOT EXISTS ANSWERS (
+    id SERIAL PRIMARY KEY,
+    question_id INT REFERENCES QUESTION(id) ON DELETE CASCADE,
+    user_id INT REFERENCES "user"(id) ON DELETE CASCADE,
+    answer CHAR(1)
+);
+
+-- FEEDBACK table
+CREATE TABLE IF NOT EXISTS FEEDBACK (
+    id SERIAL PRIMARY KEY,
+    question_id INT REFERENCES QUESTION(id) ON DELETE CASCADE,
+    user_id INT REFERENCES "user"(id) ON DELETE CASCADE,
+    feedback TEXT
+);

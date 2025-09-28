@@ -1,0 +1,107 @@
+http://localhost:8080/api/auth/register
+
+{
+  "name": "John",
+  "surname": "Doe",
+  "username": "johndoe123",
+  "email": "johdn.doe@example.com",
+  "password": "securePassword123"
+}
+
+http://localhost:8080/api/auth/login
+
+------------------------------------------------------------
+
+http://localhost:8080/api/degree/addDegree
+
+{
+  "name": "Computer Science",
+  "description": "A degree focused on computer programming, algorithms, and software development."
+}
+
+http://localhost:8080/api/degree/getDegrees
+
+------------------------------------------------------------
+
+http://localhost:8080/api/course/addCourse
+
+{
+  "name": "Data Structures",
+  "description": "An introduction to data structures like arrays, linked lists, stacks, and queues.",
+  "degree_id": 1
+}
+
+http://localhost:8080/api/course/getCoursesByDegreeId/1
+
+------------------------------------------------------------
+
+http://localhost:8080/api/question/addQuestion
+
+{
+  "text": "What is the time complexity of accessing an element in an array?",
+  "a": "O(n)",
+  "b": "O(log n)",
+  "c": "O(1)",
+  "d": "O(n^2)",
+  "answer": "c",
+  "course_id": 2,
+  "user_id": 1
+}
+
+http://localhost:8080/api/question/course/1
+
+http://localhost:8080/api/question/course/1/random
+
+------------------------------------------------------------ NOT WORKING
+
+http://localhost:8080/api/list/addList
+{
+  "name": "favourite questions",
+  "user_id": 1
+}
+
+http://localhost:8080/api/list/getListsByUser/1
+
+DEL to http://localhost:8080/api/list/deleteList/7
+
+------------------------------------------------------------ NOT WORKING ADDING 
+
+http://localhost:8080/api/listquestion/getQuestionsByList/1
+
+
+http://localhost:8080/api/listquestion/addQuestionToList
+
+{
+  "list_id": 1,
+  "question_id": 1
+}
+
+------------------------------------------------------------
+
+http://localhost:8080/api/answer/addAnswer
+
+{
+  "question_id": 1,
+  "user_id": 1,
+  "answer": "A"
+}
+
+http://localhost:8080/api/answer/answersByUser/1
+
+------------------------------------------------------------
+
+http://localhost:8080/api/feedback/feedbackByQuestionId/1
+
+http://localhost:8080/api/feedback/addFeedback
+
+{
+  "question_id": 1,
+  "user_id": 1,
+  "feedback": "3" (as string)
+}
+
+
+
+    console.log(isLoggedIn)
+        console.log(userId)
+    console.log(question)
